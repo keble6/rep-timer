@@ -1,30 +1,35 @@
 input.onButtonPressed(Button.A, function () {
-    music._playDefaultBackground(music.builtInPlayableMelody(Melodies.PowerUp), music.PlaybackMode.UntilDone)
-    _set = 1
-    for (let index = 0; index < numSets; index++) {
-        basic.showString("S" + _set)
-        basic.pause(500)
-        rep = 1
-        for (let index = 0; index < numReps; index++) {
-            basic.showString("R" + rep)
-            music._playDefaultBackground(music.builtInPlayableMelody(Melodies.JumpUp), music.PlaybackMode.UntilDone)
-            basic.pause(repTime)
-            music._playDefaultBackground(music.builtInPlayableMelody(Melodies.JumpDown), music.PlaybackMode.UntilDone)
-            basic.pause(restTime)
-            rep += 1
-        }
-        _set += 1
-    }
     basic.clearScreen()
-    music._playDefaultBackground(music.builtInPlayableMelody(Melodies.JumpDown), music.PlaybackMode.UntilDone)
+    Set = 1
+    for (let index = 0; index < numSets; index++) {
+        doRep()
+        Set += 1
+    }
+    basic.showIcon(IconNames.Yes)
 })
-let rep = 0
-let _set = 0
+function doRep () {
+    Rep = 1
+    music._playDefaultBackground(music.builtInPlayableMelody(Melodies.PowerUp), music.PlaybackMode.UntilDone)
+    for (let index = 0; index < numReps; index++) {
+        basic.showString("S" + Set + "R" + Rep)
+        music._playDefaultBackground(music.builtInPlayableMelody(Melodies.JumpUp), music.PlaybackMode.UntilDone)
+        basic.pause(repTime)
+        music._playDefaultBackground(music.builtInPlayableMelody(Melodies.JumpDown), music.PlaybackMode.UntilDone)
+        basic.pause(restTime)
+        Rep += 1
+    }
+    music._playDefaultBackground(music.builtInPlayableMelody(Melodies.PowerDown), music.PlaybackMode.UntilDone)
+    basic.pause(interRepTime)
+}
+let Rep = 0
+let Set = 0
+let interRepTime = 0
 let restTime = 0
 let repTime = 0
 let numSets = 0
 let numReps = 0
-numReps = 8
+numReps = 4
 numSets = 2
 repTime = 5000
 restTime = 1000
+interRepTime = 10000
